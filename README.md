@@ -19,7 +19,9 @@ An open-source bare-metal replacement firmware written for the ATtiny13A (`1 KB`
 
 ## Hardware Topology & Pinout
 
-![StarFish 17mm 3A ATtiny13A Flashlight Driver Board](./assets/driver_board.jpg)
+<p align="center">
+  <img src="./assets/driver_board.jpg" alt="StarFish 17mm 3A ATtiny13A Flashlight Driver Board" width="380">
+</p>
 
 - **MCU**: ATtiny13A (`4.8 MHz` internal RC oscillator, undivided, `1.8 V` BOD enabled).
 - **Power Rail**: `Battery+` → reverse-polarity diode → `XC6206P282MR` (`2.80 V` LDO) → MCU `VCC`.
@@ -40,7 +42,36 @@ An open-source bare-metal replacement firmware written for the ATtiny13A (`1 KB`
 
 ## Modes & Tail-Clicky UI
 
-For the complete state-machine flowchart, see [`尾按手电逻辑.drawio`](./尾按手电逻辑.drawio).
+### User Operation Flowchart
+
+```mermaid
+flowchart LR
+    OFF(["OFF"]) --> TAP{"Tail-Switch Press"}
+
+    TAP -->|"2 rapid taps (<224 ms dark window)"| STRB["12.25 Hz Strobe (100%)"]
+    TAP -->|"3+ rapid taps (<224 ms dark window)"| SOS["Morse SOS (100%)"]
+    TAP -->|"1 normal click (hold on)"| ON["Light Up Memorized Mode"]
+
+    ON -->|"Stay on (~1 s)"| MEM["1x Dark Dip (20 ms) -> Mode Memorized"]
+    ON -->|"Short half-press within 1 s (1..9x)"| CYC["Cycle Next Enabled Steady Mode"]
+    CYC --> ON
+
+    ON -->|"10..19 half-presses within 1 s, then hold"| DEL["3x Warning Dips -> Delete Current Mode & Reboot"]
+    ON -->|"20+ half-presses within 1 s, then hold"| RST["5x Warning Dips -> Factory Reset All 7 Modes & Reboot"]
+
+    MEM --> RUN["Active Run (>5 s): 16-Tick LVP + 49 Hz NTC Thermal"]
+    STRB --> RUN
+    SOS --> RUN
+    RUN -->|"<2.75 V (all modes)"| SLP(["3x Dips -> Permanent Sleep"])
+```
+
+### Software State Machine (v8)
+
+Editable source: [`尾按手电逻辑.drawio`](./尾按手电逻辑.drawio)
+
+<p align="center">
+  <img src="./尾按手电逻辑.drawio.png" alt="TinyBeam-1K-FlashlightDRV v8 Software State Machine" width="900">
+</p>
 
 ### 7 Steady Brightness Levels (`mode_pwm[7]`)
 
@@ -164,7 +195,8 @@ TinyBeam-1K-FlashlightDRV/
 ├── .gitignore
 ├── LICENSE                 # MIT License
 ├── build.ps1               # PowerShell build script
-├── 尾按手电逻辑.drawio      # Tail-clicky UI & state-machine diagram
+├── 尾按手电逻辑.drawio      # Software state machine & UI flowcharts (editable source)
+├── 尾按手电逻辑.drawio.png  # Rendered v8 software state-machine diagram
 ├── progress.md             # Engineering log & version history
 ├── README.md               # English documentation (default)
 └── README_ZH.md            # Chinese documentation

@@ -34,7 +34,9 @@
 
 ## 目标硬件与引脚定义
 
-![StarFish 海星 17mm 3A ATtiny13A 手电驱动板实物图](./assets/driver_board.jpg)
+<p align="center">
+  <img src="./assets/driver_board.jpg" alt="StarFish 海星 17mm 3A ATtiny13A 手电驱动板实物图" width="380">
+</p>
 
 ### 硬件拓扑
 - **适用驱动板**：淘宝店铺 **StarFish 海星手电筒 `17mm 3A 5 组版`**（基于 ATtiny13A 的线性恒流驱动板；本项目固件为独立开源重构固件，与原厂无关）
@@ -61,7 +63,36 @@
 
 ## 档位与交互说明
 
-完整状态机设计见根目录框图 [尾按手电逻辑.drawio](./尾按手电逻辑.drawio)。
+### 用户尾按操作流程图
+
+```mermaid
+flowchart LR
+    OFF(["关灯状态 (OFF)"]) --> TAP{"尾按操作"}
+
+    TAP -->|"暗窗 (<224 ms) 内快按 2 次"| STRB["12.25 Hz 全亮爆闪"]
+    TAP -->|"暗窗 (<224 ms) 内快按 ≥3 次"| SOS["100% 标准摩斯 SOS"]
+    TAP -->|"正常单击通电"| ON["点亮当前记忆常亮档"]
+
+    ON -->|"保持点亮约 1 s"| MEM["短暗闪 1 次 (20 ms) -> 记忆锁定"]
+    ON -->|"1 s 内短半按 (1~9 次)"| CYC["递增切至下一可用常亮档"]
+    CYC --> ON
+
+    ON -->|"1 s 内连续半按 10~19 次后松手"| DEL["暗闪 3 次警告 (断电可取消) -> 删档并重启"]
+    ON -->|"1 s 内连续半按 ≥20 次后松手"| RST["暗闪 5 次警告 (断电可取消) -> 恢复全 7 档并重启"]
+
+    MEM --> RUN["运行态 (>5 s): 16 拍均值 LVP + 49 Hz NTC 温控"]
+    STRB --> RUN
+    SOS --> RUN
+    RUN -->|"全档 <2.75 V"| SLP(["暗闪 3 次 -> 永久深度休眠"])
+```
+
+### 软件状态机流程图（v8 终版）
+
+可编辑源文件：[尾按手电逻辑.drawio](./尾按手电逻辑.drawio)
+
+<p align="center">
+  <img src="./尾按手电逻辑.drawio.png" alt="TinyBeam-1K-FlashlightDRV v8 软件状态机流程图" width="900">
+</p>
 
 ### 7 个常亮档位（`mode_pwm[7]`）
 
@@ -221,7 +252,8 @@ TinyBeam-1K-FlashlightDRV/
 ├── .gitignore               # Git 忽略规则（忽略本地工具链与临时文件）
 ├── LICENSE                  # MIT 开源协议
 ├── build.ps1                # Windows PowerShell 一键编译与体积报告脚本（支持指定源文件）
-├── 尾按手电逻辑.drawio       # 尾按状态机设计框图
+├── 尾按手电逻辑.drawio       # 软件状态机与用户操作流程图（可编辑源文件）
+├── 尾按手电逻辑.drawio.png   # v8 软件状态机高清渲染图
 ├── progress.md              # 完整故障排查、逆向测绘、实测标定与版本演进日志
 ├── README.md                # 英文主说明文档（默认展示）
 └── README_ZH.md             # 中文项目说明文档（本文件）
