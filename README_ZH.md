@@ -233,6 +233,11 @@ ATtiny13A 内部 `1.1 V` Bandgap 基准存在 **±9%** 的个体离散性，直�
 | `60°C` | `204` | **`196`**（默认） |
 | `65°C` | `211` | `203` |
 
+<p align="center">
+  <img src="./assets/thermal_test.jpg" alt="裸铜仓温控稳态热成像实测（中心 53.3°C，最高 62.8°C）" width="440"><br>
+  <sub>裸铜仓无筒身稳态温控实测（<code>THERM_START = 196</code>，室温 21.6°C → 基板中心 53.3°C，灯珠热点 62.8°C）。</sub>
+</p>
+
 ---
 
 ## 目录结构
@@ -241,7 +246,8 @@ ATtiny13A 内部 `1.1 V` Bandgap 基准存在 **±9%** 的个体离散性，直�
 TinyBeam-1K-FlashlightDRV/
 ├── assets/
 │   ├── driver_board.jpg     # 目标 17mm 3A ATtiny13A 驱动板实物图
-│   └── state_machine_en.png # 英文版软件状态机流程图
+│   ├── state_machine_en.png # 英文版软件状态机流程图
+│   └── thermal_test.jpg     # 裸铜仓温控稳态热成像实测图
 ├── src/
 │   ├── config.h             # 用户可调配置：档位表、LVP 两点校准、NTC 起控点与硬件映射
 │   ├── main.c               # 正式版手电驱动核心固件源码 (992 / 1024 B)

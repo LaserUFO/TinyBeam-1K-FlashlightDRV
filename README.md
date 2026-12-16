@@ -178,13 +178,19 @@ For a `10 kΩ` pull-up + `10 kΩ` NTC divider (`±2` counts ≈ `±1.3°C`), adj
 | `60°C` | `204` | **`196`** *(default)* |
 | `65°C` | `211` | `203` |
 
+<p align="center">
+  <img src="./assets/thermal_test.jpg" alt="Thermal camera bench verification on bare pill (Cen 53.3°C, Max 62.8°C)" width="440"><br>
+  <sub>Bare-pill steady-state thermal regulation bench test (<code>THERM_START = 196</code>, ambient 21.6°C → pill 53.3°C, hotspot 62.8°C).</sub>
+</p>
+
 ## Directory Structure
 
 ```text
 TinyBeam-1K-FlashlightDRV/
 ├── assets/
 │   ├── driver_board.jpg     # Target 17mm 3A ATtiny13A driver PCB photo
-│   └── state_machine_en.png # English software state-machine diagram
+│   ├── state_machine_en.png # English software state-machine diagram
+│   └── thermal_test.jpg     # Bare-pill thermal regulation bench photo
 ├── src/
 │   ├── config.h             # User-tunable thresholds, calibration macros, mode PWM table
 │   ├── main.c               # Production bare-metal firmware (992 B)
