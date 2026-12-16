@@ -1,0 +1,19 @@
+# Local AVR-GCC toolchain binaries
+tools/
+
+# Intermediate compiler / linker artifacts
+*.o
+*.d
+*.map
+*.s
+*.i
+
+# Logs, backups, and OS / editor clutter
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
