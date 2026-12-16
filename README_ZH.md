@@ -86,12 +86,12 @@ flowchart LR
     RUN -->|"全档 <2.75 V"| SLP(["暗闪 3 次 -> 永久深度休眠"])
 ```
 
-### 软件状态机流程图（v8 终版）
+### 软件状态机流程图
 
-可编辑源文件：[尾按手电逻辑.drawio](./尾按手电逻辑.drawio)
+可编辑源文件（含中文 / English 两页）：[尾按手电逻辑.drawio](./尾按手电逻辑.drawio)
 
 <p align="center">
-  <img src="./尾按手电逻辑.drawio.png" alt="TinyBeam-1K-FlashlightDRV v8 软件状态机流程图" width="900">
+  <img src="./尾按手电逻辑.drawio.png" alt="TinyBeam-1K-FlashlightDRV 软件状态机流程图" width="900">
 </p>
 
 ### 7 个常亮档位（`mode_pwm[7]`）
@@ -114,7 +114,7 @@ flowchart LR
 
 ---
 
-## 空间与资源占用（终版 v8）
+## 空间与资源占用
 
 基于 `avr-gcc 16.1.0`（`-Os -flto -nostartfiles -Wl,--gc-sections`）编译产物 `build/firmware.elf` 与 `build/firmware.lss` 逐地址精确核算：
 
@@ -240,10 +240,11 @@ ATtiny13A 内部 `1.1 V` Bandgap 基准存在 **±9%** 的个体离散性，直�
 ```text
 TinyBeam-1K-FlashlightDRV/
 ├── assets/
-│   └── driver_board.jpg     # 目标 17mm 3A ATtiny13A 驱动板实物图
+│   ├── driver_board.jpg     # 目标 17mm 3A ATtiny13A 驱动板实物图
+│   └── state_machine_en.png # 英文版软件状态机流程图
 ├── src/
 │   ├── config.h             # 用户可调配置：档位表、LVP 两点校准、NTC 起控点与硬件映射
-│   ├── main.c               # v8 终版手电驱动核心固件源码 (992 / 1024 B)
+│   ├── main.c               # 正式版手电驱动核心固件源码 (992 / 1024 B)
 │   ├── adc_diag.c           # 独立 10-bit ADC 噪声/基准切换/温漂串口诊断固件
 │   └── adc_diag_49hz.c      # 独立 49 Hz 动态调光与 12.25 Hz 爆闪边沿采样诊断固件
 ├── build/                   # 编译产物 (.hex / .elf / .lss)
@@ -252,8 +253,8 @@ TinyBeam-1K-FlashlightDRV/
 ├── .gitignore               # Git 忽略规则（忽略本地工具链与临时文件）
 ├── LICENSE                  # MIT 开源协议
 ├── build.ps1                # Windows PowerShell 一键编译与体积报告脚本（支持指定源文件）
-├── 尾按手电逻辑.drawio       # 软件状态机与用户操作流程图（可编辑源文件）
-├── 尾按手电逻辑.drawio.png   # v8 软件状态机高清渲染图
+├── 尾按手电逻辑.drawio       # 软件状态机流程图（中文 / English 可编辑源文件）
+├── 尾按手电逻辑.drawio.png   # 中文版软件状态机流程图
 ├── progress.md              # 完整故障排查、逆向测绘、实测标定与版本演进日志
 ├── README.md                # 英文主说明文档（默认展示）
 └── README_ZH.md             # 中文项目说明文档（本文件）

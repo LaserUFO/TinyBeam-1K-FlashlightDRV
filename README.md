@@ -65,12 +65,12 @@ flowchart LR
     RUN -->|"<2.75 V (all modes)"| SLP(["3x Dips -> Permanent Sleep"])
 ```
 
-### Software State Machine (v8)
+### Software State Machine
 
-Editable source: [`尾按手电逻辑.drawio`](./尾按手电逻辑.drawio)
+Editable source (EN & ZH): [`尾按手电逻辑.drawio`](./尾按手电逻辑.drawio)
 
 <p align="center">
-  <img src="./尾按手电逻辑.drawio.png" alt="TinyBeam-1K-FlashlightDRV v8 Software State Machine" width="900">
+  <img src="./assets/state_machine_en.png" alt="TinyBeam-1K-FlashlightDRV Software State Machine" width="900">
 </p>
 
 ### 7 Steady Brightness Levels (`mode_pwm[7]`)
@@ -91,7 +91,7 @@ Editable source: [`尾按手电逻辑.drawio`](./尾按手电逻辑.drawio)
 | **Factory Reset** | `≥ 20` short half-presses within `1 s` window, then hold | `5` warning dips at `~1 s` | Restores all 7 steady modes to default mask and soft-resets |
 | **Low-Voltage Protection (LVP)** | Automatic after `5 s` grace period (16-tick `~326 ms` average) | `3` warning dips per step-down or shutdown | Steady modes `< 3.20 / 3.10 / 3.00 V` cap output to `50% / 25% / 10%`; all modes (incl. Strobe/SOS) `< 2.75 V` enter permanent Power-down sleep (physical power-cycle to reset) |
 
-## Resource Breakdown (v8)
+## Resource Breakdown
 
 Measured from `build/firmware.elf` and `build/firmware.lss` compiled with `avr-gcc 16.1.0` (`-Os -flto -nostartfiles -Wl,--gc-sections`):
 
@@ -183,20 +183,21 @@ For a `10 kΩ` pull-up + `10 kΩ` NTC divider (`±2` counts ≈ `±1.3°C`), adj
 ```text
 TinyBeam-1K-FlashlightDRV/
 ├── assets/
-│   └── driver_board.jpg    # Target 17mm 3A ATtiny13A driver PCB photo
+│   ├── driver_board.jpg     # Target 17mm 3A ATtiny13A driver PCB photo
+│   └── state_machine_en.png # English software state-machine diagram
 ├── src/
-│   ├── config.h            # User-tunable thresholds, calibration macros, mode PWM table
-│   ├── main.c              # Production bare-metal firmware (v8, 992 B)
-│   ├── adc_diag.c          # Standalone PB0 soft-UART 10-bit ADC calibration tool
-│   └── adc_diag_49hz.c     # 49 Hz NTC/ADC streaming diagnostic tool
-├── build/                  # Compiled outputs (.hex, .elf, .lss)
-├── eeprom_tests/           # EEPROM endurance & wear-leveling test images
-├── tools/                  # Local avr-gcc toolchain directory (gitignored)
+│   ├── config.h             # User-tunable thresholds, calibration macros, mode PWM table
+│   ├── main.c               # Production bare-metal firmware (992 B)
+│   ├── adc_diag.c           # Standalone PB0 soft-UART 10-bit ADC calibration tool
+│   └── adc_diag_49hz.c      # 49 Hz NTC/ADC streaming diagnostic tool
+├── build/                   # Compiled outputs (.hex, .elf, .lss)
+├── eeprom_tests/            # EEPROM endurance & wear-leveling test images
+├── tools/                   # Local avr-gcc toolchain directory (gitignored)
 ├── .gitignore
-├── LICENSE                 # MIT License
-├── build.ps1               # PowerShell build script
-├── 尾按手电逻辑.drawio      # Software state machine & UI flowcharts (editable source)
-├── 尾按手电逻辑.drawio.png  # Rendered v8 software state-machine diagram
+├── LICENSE                  # MIT License
+├── build.ps1                # PowerShell build script
+├── 尾按手电逻辑.drawio       # Software state machine (ZH & EN editable source)
+├── 尾按手电逻辑.drawio.png   # Chinese software state-machine diagram
 ├── progress.md             # Engineering log & version history
 ├── README.md               # English documentation (default)
 └── README_ZH.md            # Chinese documentation
